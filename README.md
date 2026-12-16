@@ -1,45 +1,48 @@
 # WebPresenter Pro Android
 
-Project Android hasil ekstraksi dari arsip `WebPresenterPro-Android-Test.rar`.
+Android Studio project for running WebPresenter Pro in a native Android WebView.
 
-Aplikasi ini adalah **host Android native berbasis WebView**, bukan shortcut Chrome dan bukan PWA. Source WebPresenter Pro yang dijalankan di dalam aplikasi disimpan pada:
+## Main files
 
-`app/src/main/assets/www/index.html`
+- `app/src/main/java/id/webpresenterpro/android/MainActivity.java` — WebView host, file picker, popup windows, and camera/microphone permission handling.
+- `app/src/main/AndroidManifest.xml` — Android permissions and app declaration.
+- `app/src/main/res/` — native icon and app theme.
+- `app/build.gradle`, `build.gradle`, `settings.gradle` — Android and Gradle configuration.
+- `.github/workflows/build-android.yml` — GitHub Actions workflow for creating a debug APK.
 
-## Struktur utama
+## Web application connection
 
-- `app/src/main/java/id/webpresenterpro/android/MainActivity.java` — host Android, WebView, file chooser, izin kamera/mikrofon, dan popup.
-- `app/src/main/AndroidManifest.xml` — permission dan deklarasi aplikasi.
-- `app/src/main/assets/www/index.html` — salinan web app yang tertanam di APK Android.
-- `app/src/main/res/` — ikon dan tema aplikasi.
-- `app/build.gradle`, `build.gradle`, `settings.gradle` — konfigurasi build.
-- `gradle/`, `gradlew`, `gradlew.bat` — konfigurasi dan skrip Gradle Wrapper.
-- `.github/workflows/build-android.yml` — workflow GitHub Actions dari arsip.
+The app opens the live WebPresenter Pro deployment at `https://presenterpro.netlify.app/`. The web site stays hosted by Netlify; the Android app acts as a native WebView container. Internet access is required for the web app, Firebase, and remote/cloud features.
 
-## Konfigurasi dari proyek sumber
+The web project and Android host project are separate repositories. Changes to the live web project are available in the Android app after Netlify deploys them.
 
-- Android Gradle Plugin: 8.6.1
-- Gradle yang ditargetkan: 8.7
-- Java: 17
-- compileSdk: 35
-- targetSdk: 34
-- minSdk: 22
+## Build configuration
+
 - Application ID: `id.webpresenterpro.android`
+- Minimum SDK: 22
+- Compile SDK: 35
+- Target SDK: 34
+- Android Gradle Plugin: 8.6.1
+- Gradle: 8.7
+- Java: 17
 
-Lihat [README-ID.md](README-ID.md) untuk petunjuk dan catatan uji yang disertakan bersama arsip.
+## Build a debug APK with GitHub Actions
 
-## Penting: salinan web di Android
+1. Open the **Actions** tab.
+2. Select **Build Android APK**.
+3. Choose **Run workflow** on branch `main`.
+4. After the run finishes successfully, open the run and download the `WebPresenterPro-Android-debug-APK` artifact.
 
-File `app/src/main/assets/www/index.html` adalah **snapshot tersendiri** yang dibundel ke aplikasi Android. Perubahan pada repositori web `new-preseter-pro` tidak otomatis masuk ke aplikasi Android. Saat fitur web diperbarui, aset Android perlu disinkronkan dan diuji sebelum APK dibangun ulang.
+The output is a debug APK for testing, not a signed Play Store release.
 
-## Catatan ekstraksi
+## Local Windows build
 
-File sumber, konfigurasi, aset, dan workflow dipertahankan. Folder cache/build lokal (`.gradle/`, `.idea/`, `app/build/`) serta `local.properties` tidak diunggah karena bersifat sementara atau khusus komputer pembuat arsip.
+Install Android Studio, Java 17, and Android SDK Platform 35. Run `build-apk.bat` from the project directory. The included Gradle bootstrap script downloads Gradle 8.7 if it is not already cached.
 
-Arsip sumber tidak menyertakan `gradle/wrapper/gradle-wrapper.jar`. Karena itu, skrip `gradlew` / `gradlew.bat` belum dapat dijalankan sebagai wrapper mandiri sampai file wrapper JAR dibuat ulang. Buka proyek lewat Android Studio dengan Gradle 8.7, atau buat ulang wrapper dari instalasi Gradle 8.7 menggunakan perintah:
+## Excluded files
 
-```bash
-gradle wrapper --gradle-version 8.7
-```
+Machine-specific IDE settings, Gradle caches, local SDK paths, and generated build output are excluded from the repository.
 
-Belum ada APK yang dipublikasikan dari commit ini; repositori ini berisi source proyek untuk dilanjutkan dan dibangun.
+## Verification
+
+The source and GitHub Actions workflow are committed here. A real Android SDK build and physical-device test still need to be performed.
